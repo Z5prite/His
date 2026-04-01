@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.PaymentItemMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.PaymentItem">
+        <id column="id" property="id"/>
+        <result column="payment_id" property="paymentId"/>
+        <result column="item_type" property="itemType"/>
+        <result column="item_id" property="itemId"/>
+        <result column="item_name" property="itemName"/>
+        <result column="amount" property="amount"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.PaymentItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_payment_item (payment_id, item_type, item_id, item_name, amount)
+        VALUES (#{paymentId}, #{itemType}, #{itemId}, #{itemName}, #{amount})
+    </insert>
+
+    <select id="selectByPaymentId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_payment_item WHERE payment_id = #{paymentId}
+    </select>
+
+</mapper>

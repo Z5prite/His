@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.TreatmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Treatment">
+        <id column="id" property="id"/>
+        <result column="treatment_no" property="treatmentNo"/>
+        <result column="record_id" property="recordId"/>
+        <result column="patient_id" property="patientId"/>
+        <result column="doctor_id" property="doctorId"/>
+        <result column="treatment_name" property="treatmentName"/>
+        <result column="treatment_fee" property="treatmentFee"/>
+        <result column="status" property="status"/>
+        <result column="result" property="result"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="patient_name" property="patientName"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Treatment" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_treatment (treatment_no, record_id, patient_id, doctor_id, treatment_name, treatment_fee, status)
+        VALUES (#{treatmentNo}, #{recordId}, #{patientId}, #{doctorId}, #{treatmentName}, #{treatmentFee}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Treatment">
+        UPDATE t_treatment
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="result != null">result = #{result},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_treatment WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT t.*, p.name as patient_name
+        FROM t_treatment t
+        LEFT JOIN t_patient p ON t.patient_id = p.id
+        WHERE t.id = #{id}
+    </select>
+
+    <select id="selectByPatientId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT t.*, p.name as patient_name
+        FROM t_treatment t
+        LEFT JOIN t_patient p ON t.patient_id = p.id
+        WHERE t.patient_id = #{patientId}
+        ORDER BY t.create_time DESC
+    </select>
+
+    <select id="selectByRecordId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT t.*, p.name as patient_name
+        FROM t_treatment t
+        LEFT JOIN t_patient p ON t.patient_id = p.id
+        WHERE t.record_id = #{recordId}
+    </select>
+
+</mapper>

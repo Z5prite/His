@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.DepartmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Department">
+        <id column="id" property="id"/>
+        <result column="dept_name" property="deptName"/>
+        <result column="dept_code" property="deptCode"/>
+        <result column="dept_type" property="deptType"/>
+        <result column="location" property="location"/>
+        <result column="phone" property="phone"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Department" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_department (dept_name, dept_code, dept_type, location, phone, description, status)
+        VALUES (#{deptName}, #{deptCode}, #{deptType}, #{location}, #{phone}, #{description}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Department">
+        UPDATE t_department
+        <set>
+            <if test="deptName != null">dept_name = #{deptName},</if>
+            <if test="deptCode != null">dept_code = #{deptCode},</if>
+            <if test="deptType != null">dept_type = #{deptType},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_department WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_department WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM t_department WHERE status = 1 ORDER BY create_time DESC
+    </select>
+
+</mapper>

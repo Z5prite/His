@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.MedicalRecordMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.MedicalRecord">
+        <id column="id" property="id"/>
+        <result column="record_no" property="recordNo"/>
+        <result column="reg_id" property="regId"/>
+        <result column="patient_id" property="patientId"/>
+        <result column="doctor_id" property="doctorId"/>
+        <result column="dept_id" property="deptId"/>
+        <result column="chief_complaint" property="chiefComplaint"/>
+        <result column="present_illness" property="presentIllness"/>
+        <result column="past_history" property="pastHistory"/>
+        <result column="physical_exam" property="physicalExam"/>
+        <result column="diagnosis" property="diagnosis"/>
+        <result column="advice" property="advice"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="patient_name" property="patientName"/>
+        <result column="doctor_name" property="doctorName"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.MedicalRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_medical_record (record_no, reg_id, patient_id, doctor_id, dept_id, chief_complaint, present_illness, past_history, physical_exam, diagnosis, advice, status)
+        VALUES (#{recordNo}, #{regId}, #{patientId}, #{doctorId}, #{deptId}, #{chiefComplaint}, #{presentIllness}, #{pastHistory}, #{physicalExam}, #{diagnosis}, #{advice}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.MedicalRecord">
+        UPDATE t_medical_record
+        <set>
+            <if test="chiefComplaint != null">chief_complaint = #{chiefComplaint},</if>
+            <if test="presentIllness != null">present_illness = #{presentIllness},</if>
+            <if test="pastHistory != null">past_history = #{pastHistory},</if>
+            <if test="physicalExam != null">physical_exam = #{physicalExam},</if>
+            <if test="diagnosis != null">diagnosis = #{diagnosis},</if>
+            <if test="advice != null">advice = #{advice},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_medical_record WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT mr.*, p.name as patient_name, d.name as doctor_name
+        FROM t_medical_record mr
+        LEFT JOIN t_patient p ON mr.patient_id = p.id
+        LEFT JOIN t_doctor d ON mr.doctor_id = d.id
+        WHERE mr.id = #{id}
+    </select>
+
+    <select id="selectByRegId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT mr.*, p.name as patient_name, d.name as doctor_name
+        FROM t_medical_record mr
+        LEFT JOIN t_patient p ON mr.patient_id = p.id
+        LEFT JOIN t_doctor d ON mr.doctor_id = d.id
+        WHERE mr.reg_id = #{regId}
+    </select>
+
+    <select id="selectByPatientId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT mr.*, p.name as patient_name, d.name as doctor_name
+        FROM t_medical_record mr
+        LEFT JOIN t_patient p ON mr.patient_id = p.id
+        LEFT JOIN t_doctor d ON mr.doctor_id = d.id
+        WHERE mr.patient_id = #{patientId}
+        ORDER BY mr.create_time DESC
+    </select>
+
+    <select id="selectByDoctorId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT mr.*, p.name as patient_name, d.name as doctor_name
+        FROM t_medical_record mr
+        LEFT JOIN t_patient p ON mr.patient_id = p.id
+        LEFT JOIN t_doctor d ON mr.doctor_id = d.id
+        WHERE mr.doctor_id = #{doctorId}
+        ORDER BY mr.create_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.PatientMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Patient">
+        <id column="id" property="id"/>
+        <result column="patient_no" property="patientNo"/>
+        <result column="name" property="name"/>
+        <result column="gender" property="gender"/>
+        <result column="age" property="age"/>
+        <result column="id_card" property="idCard"/>
+        <result column="phone" property="phone"/>
+        <result column="address" property="address"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Patient" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_patient (patient_no, name, gender, age, id_card, phone, address)
+        VALUES (#{patientNo}, #{name}, #{gender}, #{age}, #{idCard}, #{phone}, #{address})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Patient">
+        UPDATE t_patient
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="age != null">age = #{age},</if>
+            <if test="idCard != null">id_card = #{idCard},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="address != null">address = #{address},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_patient WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_patient WHERE id = #{id}
+    </select>
+
+    <select id="selectByPatientNo" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT * FROM t_patient WHERE patient_no = #{patientNo}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM t_patient ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT * FROM t_patient
+        <where>
+            <if test="name != null and name != ''">AND name LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="phone != null and phone != ''">AND phone = #{phone}</if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

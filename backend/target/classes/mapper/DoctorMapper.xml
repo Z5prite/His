@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.DoctorMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Doctor">
+        <id column="id" property="id"/>
+        <result column="doctor_no" property="doctorNo"/>
+        <result column="name" property="name"/>
+        <result column="gender" property="gender"/>
+        <result column="age" property="age"/>
+        <result column="phone" property="phone"/>
+        <result column="dept_id" property="deptId"/>
+        <result column="title" property="title"/>
+        <result column="specialty" property="specialty"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="dept_name" property="deptName"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Doctor" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_doctor (doctor_no, name, gender, age, phone, dept_id, title, specialty, status)
+        VALUES (#{doctorNo}, #{name}, #{gender}, #{age}, #{phone}, #{deptId}, #{title}, #{specialty}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Doctor">
+        UPDATE t_doctor
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="age != null">age = #{age},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="title != null">title = #{title},</if>
+            <if test="specialty != null">specialty = #{specialty},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_doctor WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT d.*, dept.dept_name as dept_name
+        FROM t_doctor d
+        LEFT JOIN t_department dept ON d.dept_id = dept.id
+        WHERE d.id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT d.*, dept.dept_name as dept_name
+        FROM t_doctor d
+        LEFT JOIN t_department dept ON d.dept_id = dept.id
+        ORDER BY d.create_time DESC
+    </select>
+
+    <select id="selectByDeptId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT d.*, dept.dept_name as dept_name
+        FROM t_doctor d
+        LEFT JOIN t_department dept ON d.dept_id = dept.id
+        WHERE d.dept_id = #{deptId} AND d.status = 1
+    </select>
+
+</mapper>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.MedicineMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Medicine">
+        <id column="id" property="id"/>
+        <result column="medicine_no" property="medicineNo"/>
+        <result column="name" property="name"/>
+        <result column="specification" property="specification"/>
+        <result column="unit" property="unit"/>
+        <result column="price" property="price"/>
+        <result column="stock" property="stock"/>
+        <result column="manufacturer" property="manufacturer"/>
+        <result column="category" property="category"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Medicine" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_medicine (medicine_no, name, specification, unit, price, stock, manufacturer, category, status)
+        VALUES (#{medicineNo}, #{name}, #{specification}, #{unit}, #{price}, #{stock}, #{manufacturer}, #{category}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Medicine">
+        UPDATE t_medicine
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="unit != null">unit = #{unit},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="stock != null">stock = #{stock},</if>
+            <if test="manufacturer != null">manufacturer = #{manufacturer},</if>
+            <if test="category != null">category = #{category},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_medicine WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_medicine WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM t_medicine WHERE status = 1 ORDER BY create_time DESC
+    </select>
+
+    <update id="updateStock">
+        UPDATE t_medicine SET stock = stock - #{quantity} WHERE id = #{id} AND stock >= #{quantity}
+    </update>
+
+</mapper>

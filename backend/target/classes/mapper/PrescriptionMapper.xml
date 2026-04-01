@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.PrescriptionMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Prescription">
+        <id column="id" property="id"/>
+        <result column="prescription_no" property="prescriptionNo"/>
+        <result column="record_id" property="recordId"/>
+        <result column="patient_id" property="patientId"/>
+        <result column="doctor_id" property="doctorId"/>
+        <result column="total_amount" property="totalAmount"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Prescription" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_prescription (prescription_no, record_id, patient_id, doctor_id, total_amount, status)
+        VALUES (#{prescriptionNo}, #{recordId}, #{patientId}, #{doctorId}, #{totalAmount}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Prescription">
+        UPDATE t_prescription
+        <set>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_prescription WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_prescription WHERE id = #{id}
+    </select>
+
+    <select id="selectByPatientId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_prescription WHERE patient_id = #{patientId} ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByRecordId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM t_prescription WHERE record_id = #{recordId}
+    </select>
+
+</mapper>

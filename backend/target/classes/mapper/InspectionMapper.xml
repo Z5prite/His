@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.InspectionMapper">
+
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Inspection">
+        <id column="id" property="id"/>
+        <result column="inspection_no" property="inspectionNo"/>
+        <result column="record_id" property="recordId"/>
+        <result column="patient_id" property="patientId"/>
+        <result column="doctor_id" property="doctorId"/>
+        <result column="inspection_name" property="inspectionName"/>
+        <result column="inspection_fee" property="inspectionFee"/>
+        <result column="status" property="status"/>
+        <result column="result" property="result"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="patient_name" property="patientName"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neutech.his.entity.Inspection" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_inspection (inspection_no, record_id, patient_id, doctor_id, inspection_name, inspection_fee, status)
+        VALUES (#{inspectionNo}, #{recordId}, #{patientId}, #{doctorId}, #{inspectionName}, #{inspectionFee}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.neutech.his.entity.Inspection">
+        UPDATE t_inspection
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="result != null">result = #{result},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_inspection WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT i.*, p.name as patient_name
+        FROM t_inspection i
+        LEFT JOIN t_patient p ON i.patient_id = p.id
+        WHERE i.id = #{id}
+    </select>
+
+    <select id="selectByPatientId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT i.*, p.name as patient_name
+        FROM t_inspection i
+        LEFT JOIN t_patient p ON i.patient_id = p.id
+        WHERE i.patient_id = #{patientId}
+        ORDER BY i.create_time DESC
+    </select>
+
+    <select id="selectByRecordId" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT i.*, p.name as patient_name
+        FROM t_inspection i
+        LEFT JOIN t_patient p ON i.patient_id = p.id
+        WHERE i.record_id = #{recordId}
+    </select>
+
+</mapper>
