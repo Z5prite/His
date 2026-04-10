@@ -153,7 +153,8 @@ const loadStatisticsData = async () => {
       params.endDate = dateRange.value[1]
     }
     const res = await request.get('/admin/statistics/overview', { params })
-    statisticsData.value = res || {
+    const data = res.data || res
+    statisticsData.value = data || {
       totalPatients: 0,
       totalRegistrations: 0,
       totalPrescriptions: 0,
@@ -171,8 +172,14 @@ const loadRegistrationChart = async () => {
       params.startDate = dateRange.value[0]
       params.endDate = dateRange.value[1]
     }
-    const res = await request.get('/admin/statistics/registrationTrend', { params })
-    renderRegistrationChart(res)
+    const res = await request.get('/admin/statistics/registration', { params })
+    const data = res.data || res
+    // 转换数据格式以适应图表
+    const chartData = {
+      dates: data.map(item => item.date),
+      counts: data.map(item => item.count)
+    }
+    renderRegistrationChart(chartData)
   } catch (error) {
     ElMessage.error('加载挂号趋势数据失败')
   }
@@ -185,8 +192,9 @@ const loadDepartmentChart = async () => {
       params.startDate = dateRange.value[0]
       params.endDate = dateRange.value[1]
     }
-    const res = await request.get('/admin/statistics/departmentDistribution', { params })
-    renderDepartmentChart(res)
+    const res = await request.get('/admin/statistics/department', { params })
+    const data = res.data || res
+    renderDepartmentChart(data)
   } catch (error) {
     ElMessage.error('加载科室分布数据失败')
   }
@@ -199,8 +207,14 @@ const loadRevenueChart = async () => {
       params.startDate = dateRange.value[0]
       params.endDate = dateRange.value[1]
     }
-    const res = await request.get('/admin/statistics/revenueAnalysis', { params })
-    renderRevenueChart(res)
+    const res = await request.get('/admin/statistics/income', { params })
+    const data = res.data || res
+    // 转换数据格式以适应图表
+    const chartData = {
+      dates: data.map(item => item.month),
+      amounts: data.map(item => item.income)
+    }
+    renderRevenueChart(chartData)
   } catch (error) {
     ElMessage.error('加载收入分析数据失败')
   }

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/inspection")
+@RequestMapping("/api/inspection")
 @CrossOrigin
 public class InspectionController {
 

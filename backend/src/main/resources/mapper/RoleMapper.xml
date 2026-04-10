@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.RoleMapper">
+    
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.Role">
+        <id column="id" property="id" />
+        <result column="role_name" property="roleName" />
+        <result column="role_code" property="roleCode" />
+        <result column="description" property="description" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        id, role_name, role_code, description, status, create_time, update_time
+    </sql>
+    
+    <insert id="insert" parameterType="com.neutech.his.entity.Role">
+        INSERT INTO t_role (
+            role_name, role_code, description, status
+        ) VALUES (
+            #{roleName}, #{roleCode}, #{description}, #{status}
+        )
+    </insert>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_role WHERE id = #{id}
+    </delete>
+    
+    <update id="update" parameterType="com.neutech.his.entity.Role">
+        UPDATE t_role SET
+            role_name = #{roleName},
+            role_code = #{roleCode},
+            description = #{description},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_role
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_role
+        ORDER BY id ASC
+    </select>
+    
+    <select id="selectByName" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_role
+        WHERE role_name = #{roleName}
+    </select>
+    
+    <select id="selectByCode" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_role
+        WHERE role_code = #{roleCode}
+    </select>
+    
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_role
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (role_name LIKE CONCAT('%', #{keyword}, '%') 
+                OR role_code LIKE CONCAT('%', #{keyword}, '%') 
+                OR description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+        ORDER BY id ASC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="count" parameterType="java.lang.String" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM t_role
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (role_name LIKE CONCAT('%', #{keyword}, '%') 
+                OR role_code LIKE CONCAT('%', #{keyword}, '%') 
+                OR description LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+        </where>
+    </select>
+    
+    <update id="updateStatus">
+        UPDATE t_role SET status = #{status} WHERE id = #{id}
+    </update>
+    
+</mapper>

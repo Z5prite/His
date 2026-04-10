@@ -18,4 +18,6 @@ public interface RegistrationService {
     List<Registration> getRegistrationsByDoctorId(Long doctorId);
     
     List<Registration> getRegistrationsByDate(String date);
+    
+    List<Registration> getAllRegistrations();
 }

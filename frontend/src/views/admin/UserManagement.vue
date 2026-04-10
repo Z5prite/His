@@ -176,8 +176,9 @@ const loadData = async () => {
         keyword: searchQuery.value
       }
     })
-    tableData.value = res.list || []
-    total.value = res.total || 0
+    const data = res.data || res
+    tableData.value = data.list || []
+    total.value = data.total || 0
   } catch (error) {
     ElMessage.error('加载数据失败')
   }
@@ -186,7 +187,8 @@ const loadData = async () => {
 const loadRoles = async () => {
   try {
     const res = await request.get('/admin/role/list')
-    roleList.value = res || []
+    const data = res.data || res
+    roleList.value = data || []
   } catch (error) {
     ElMessage.error('加载角色列表失败')
   }

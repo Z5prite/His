@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/registration")
+@RequestMapping("/api/registration")
 @CrossOrigin
 public class RegistrationController {
 
@@ -48,5 +48,10 @@ public class RegistrationController {
     @GetMapping("/listByDate/{date}")
     public Result<List<Registration>> getRegistrationsByDate(@PathVariable String date) {
         return Result.success(registrationService.getRegistrationsByDate(date));
+    }
+    
+    @GetMapping("/list")
+    public Result<List<Registration>> getAllRegistrations() {
+        return Result.success(registrationService.getAllRegistrations());
     }
 }

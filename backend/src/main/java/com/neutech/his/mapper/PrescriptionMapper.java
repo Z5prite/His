@@ -18,4 +18,6 @@ public interface PrescriptionMapper {
     List<Prescription> selectByPatientId(Long patientId);
     
     List<Prescription> selectByRecordId(Long recordId);
+    
+    List<Prescription> selectAll();
 }

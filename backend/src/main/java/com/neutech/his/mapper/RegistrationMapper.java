@@ -21,4 +21,6 @@ public interface RegistrationMapper {
     List<Registration> selectByDoctorId(Long doctorId);
     
     List<Registration> selectByDate(@Param("date") String date);
+    
+    List<Registration> selectAll();
 }

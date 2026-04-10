@@ -193,7 +193,8 @@ const auditTotal = ref(0)
 const loadSystemParams = async () => {
   try {
     const res = await request.get('/admin/system/params')
-    Object.assign(systemParams, res)
+    const data = res.data || res
+    Object.assign(systemParams, data)
   } catch (error) {
     ElMessage.error('加载系统参数失败')
   }
@@ -201,7 +202,7 @@ const loadSystemParams = async () => {
 
 const handleSaveParams = async () => {
   try {
-    await request.post('/admin/system/saveParams', systemParams)
+    await request.post('/admin/system/params', systemParams)
     ElMessage.success('参数保存成功')
   } catch (error) {
     ElMessage.error('参数保存失败')
@@ -221,8 +222,9 @@ const loadLogs = async () => {
       params.endDate = logDateRange.value[1]
     }
     const res = await request.get('/admin/system/logs', { params })
-    logList.value = res.list || []
-    logTotal.value = res.total || 0
+    const data = res.data || res
+    logList.value = data.list || []
+    logTotal.value = data.total || 0
   } catch (error) {
     ElMessage.error('加载日志失败')
   }
@@ -241,8 +243,9 @@ const loadAuditRecords = async () => {
       params.endDate = auditDateRange.value[1]
     }
     const res = await request.get('/admin/system/audit', { params })
-    auditList.value = res.list || []
-    auditTotal.value = res.total || 0
+    const data = res.data || res
+    auditList.value = data.list || []
+    auditTotal.value = data.total || 0
   } catch (error) {
     ElMessage.error('加载审计记录失败')
   }

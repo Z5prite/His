@@ -92,6 +92,7 @@ const loginRules = {
 }
 
 const refreshCaptcha = () => {
+  // 调用后端验证码接口
   captchaUrl.value = `/api/auth/captcha?timestamp=${Date.now()}`
 }
 

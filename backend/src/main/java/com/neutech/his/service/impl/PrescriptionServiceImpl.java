@@ -78,4 +78,9 @@ public class PrescriptionServiceImpl implements PrescriptionService {
     public List<PrescriptionItem> getPrescriptionItems(Long prescriptionId) {
         return prescriptionItemMapper.selectByPrescriptionId(prescriptionId);
     }
+    
+    @Override
+    public List<Prescription> getAllPrescriptions() {
+        return prescriptionMapper.selectAll();
+    }
 }

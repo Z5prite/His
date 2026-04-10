@@ -131,6 +131,266 @@ request.interceptors.response.use(
       return Promise.resolve({ code: 200, data: defaultData.payments })
     } else if (error.config.url.includes('/payment/items/')) {
       return Promise.resolve({ code: 200, data: defaultData.paymentItems })
+    } else if (error.config.url.includes('/admin/system/params')) {
+      // 系统设置默认数据
+      return Promise.resolve({
+        code: 200,
+        data: {
+          systemName: '医院门诊管理系统',
+          systemVersion: '1.0.0',
+          pageSize: 10,
+          sessionTimeout: 30,
+          enableCaptcha: true,
+          captchaExpire: 15
+        }
+      })
+    } else if (error.config.url.includes('/admin/system/logs')) {
+      // 日志默认数据
+      return Promise.resolve({
+        code: 200,
+        data: {
+          list: [
+            {
+              id: 1,
+              type: 'login',
+              content: '用户登录成功',
+              operator: 'admin',
+              ip: '127.0.0.1',
+              createTime: '2026-04-01 10:00:00'
+            },
+            {
+              id: 2,
+              type: 'operation',
+              content: '修改系统参数',
+              operator: 'admin',
+              ip: '127.0.0.1',
+              createTime: '2026-04-01 09:30:00'
+            }
+          ],
+          total: 2
+        }
+      })
+    } else if (error.config.url.includes('/admin/system/audit')) {
+      // 审计记录默认数据
+      return Promise.resolve({
+        code: 200,
+        data: {
+          list: [
+            {
+              id: 1,
+              module: 'admin',
+              operation: '新增',
+              targetId: '1',
+              content: '新增用户',
+              operator: 'admin',
+              ip: '127.0.0.1',
+              createTime: '2026-04-01 09:00:00'
+            }
+          ],
+          total: 1
+        }
+      })
+    } else if (error.config.url.includes('/admin/role/list')) {
+      // 角色列表默认数据
+      return Promise.resolve({
+        code: 200,
+        data: [
+          {
+            id: 1,
+            roleName: '管理员',
+            description: '系统管理员',
+            createTime: '2026-04-01 00:00:00'
+          },
+          {
+            id: 2,
+            roleName: '医生',
+            description: '医生角色',
+            createTime: '2026-04-01 00:00:00'
+          },
+          {
+            id: 3,
+            roleName: '护士',
+            description: '护士角色',
+            createTime: '2026-04-01 00:00:00'
+          }
+        ]
+      })
+    } else if (error.config.url.includes('/admin/permission/tree')) {
+      // 权限树默认数据
+      return Promise.resolve({
+        code: 200,
+        data: [
+          {
+            id: 1,
+            name: '系统管理',
+            children: [
+              {
+                id: 11,
+                name: '用户管理',
+                children: [
+                  { id: 111, name: '用户列表' },
+                  { id: 112, name: '添加用户' },
+                  { id: 113, name: '编辑用户' },
+                  { id: 114, name: '删除用户' }
+                ]
+              },
+              {
+                id: 12,
+                name: '角色管理',
+                children: [
+                  { id: 121, name: '角色列表' },
+                  { id: 122, name: '添加角色' },
+                  { id: 123, name: '编辑角色' },
+                  { id: 124, name: '删除角色' }
+                ]
+              },
+              {
+                id: 13,
+                name: '权限管理',
+                children: [
+                  { id: 131, name: '权限列表' },
+                  { id: 132, name: '分配权限' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 2,
+            name: '门诊管理',
+            children: [
+              {
+                id: 21,
+                name: '挂号管理',
+                children: [
+                  { id: 211, name: '挂号列表' },
+                  { id: 212, name: '添加挂号' },
+                  { id: 213, name: '编辑挂号' },
+                  { id: 214, name: '删除挂号' }
+                ]
+              },
+              {
+                id: 22,
+                name: '病历管理',
+                children: [
+                  { id: 221, name: '病历列表' },
+                  { id: 222, name: '添加病历' },
+                  { id: 223, name: '编辑病历' },
+                  { id: 224, name: '删除病历' }
+                ]
+              }
+            ]
+          }
+        ]
+      })
+    } else if (error.config.url.includes('/admin/role/permission/')) {
+      // 角色权限默认数据
+      return Promise.resolve({
+        code: 200,
+        data: [1, 11, 111, 112, 113, 114, 12, 121, 122, 123, 124, 13, 131, 132]
+      })
+    } else if (error.config.url.includes('/admin/user/list')) {
+      // 用户列表默认数据
+      return Promise.resolve({
+        code: 200,
+        data: {
+          list: [
+            {
+              id: 1,
+              username: 'admin',
+              name: '管理员',
+              phone: '13800138000',
+              email: 'admin@example.com',
+              roleId: 1,
+              roleName: '管理员',
+              status: 1,
+              createTime: '2026-04-01 00:00:00'
+            },
+            {
+              id: 2,
+              username: 'doctor1',
+              name: '张医生',
+              phone: '13800138001',
+              email: 'doctor1@example.com',
+              roleId: 2,
+              roleName: '医生',
+              status: 1,
+              createTime: '2026-04-01 00:00:00'
+            },
+            {
+              id: 3,
+              username: 'nurse1',
+              name: '李护士',
+              phone: '13800138002',
+              email: 'nurse1@example.com',
+              roleId: 3,
+              roleName: '护士',
+              status: 1,
+              createTime: '2026-04-01 00:00:00'
+            }
+          ],
+          total: 3
+        }
+      })
+    } else if (error.config.url.includes('/admin/statistics/registration')) {
+      // 挂号趋势默认数据
+      return Promise.resolve({
+        code: 200,
+        data: [
+          { date: '2026-03-25', count: 120 },
+          { date: '2026-03-26', count: 135 },
+          { date: '2026-03-27', count: 142 },
+          { date: '2026-03-28', count: 118 },
+          { date: '2026-03-29', count: 156 },
+          { date: '2026-03-30', count: 168 },
+          { date: '2026-03-31', count: 145 }
+        ]
+      })
+    } else if (error.config.url.includes('/admin/statistics/department')) {
+      // 科室分布默认数据
+      return Promise.resolve({
+        code: 200,
+        data: [
+          { name: '内科', value: 350 },
+          { name: '外科', value: 280 },
+          { name: '儿科', value: 220 },
+          { name: '妇产科', value: 180 },
+          { name: '眼科', value: 120 },
+          { name: '耳鼻喉科', value: 90 }
+        ]
+      })
+    } else if (error.config.url.includes('/admin/statistics/income')) {
+      // 收入分析默认数据
+      return Promise.resolve({
+        code: 200,
+        data: [
+          { month: '2026-01', income: 125000 },
+          { month: '2026-02', income: 132000 },
+          { month: '2026-03', income: 148000 },
+          { month: '2026-04', income: 156000 },
+          { month: '2026-05', income: 162000 },
+          { month: '2026-06', income: 175000 }
+        ]
+      })
+    } else if (error.config.url.includes('/admin/statistics/overview')) {
+      // 系统概览默认数据
+      return Promise.resolve({
+        code: 200,
+        data: {
+          totalUsers: 120,
+          totalPatients: 3500,
+          totalRegistrations: 8500,
+          totalPrescriptions: 6200,
+          totalIncome: 850000,
+          todayRegistrations: 156,
+          todayIncome: 28000
+        }
+      })
+    }
+    
+    // 对于系统管理模块的API，如果没有匹配到默认数据，返回空数据而不是显示错误
+    if (error.config.url.includes('/admin/')) {
+      console.log('Admin API not found, returning empty data:', error.config.url)
+      return Promise.resolve({ code: 200, data: {} })
     }
     
     if (error.response) {

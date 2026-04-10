@@ -150,7 +150,8 @@ const defaultProps = {
 const loadRoles = async () => {
   try {
     const res = await request.get('/admin/role/list')
-    roleList.value = res || []
+    const data = res.data || res
+    roleList.value = data || []
   } catch (error) {
     ElMessage.error('加载角色列表失败')
   } finally {
@@ -161,8 +162,9 @@ const loadRoles = async () => {
 const loadPermissions = async () => {
   try {
     const res = await request.get('/admin/permission/tree')
+    const data = res.data || res
     // 处理数据，确保树形结构正确
-    permissionTree.value = processPermissionData(res || [])
+    permissionTree.value = processPermissionData(data || [])
     // 展开所有节点
     expandedKeys.value = getAllNodeIds(permissionTree.value)
   } catch (error) {
@@ -203,7 +205,8 @@ const getAllNodeIds = (nodes) => {
 const loadNode = async (node, resolve) => {
   try {
     const res = await request.get(`/admin/permission/children/${node.id}`)
-    const children = processPermissionData(res || [])
+    const data = res.data || res
+    const children = processPermissionData(data || [])
     resolve(children)
   } catch (error) {
     ElMessage.error('加载子节点失败')
@@ -260,7 +263,8 @@ const handleAssignPermission = async (row) => {
       await loadPermissions()
     }
     const res = await request.get(`/admin/role/permission/${row.id}`)
-    rolePermissionKeys.value = res || []
+    const data = res.data || res
+    rolePermissionKeys.value = data || []
     permissionDialogVisible.value = true
   } catch (error) {
     ElMessage.error('加载角色权限失败')

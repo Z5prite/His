@@ -26,6 +26,22 @@ spring:
       test-on-return: false
       pool-prepared-statements: true
       max-pool-prepared-statement-per-connection-size: 20
+  
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    timeout: 10000
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1
+        max-idle: 8
+        min-idle: 0
+
+  cache:
+    type: redis
 
 mybatis:
   mapper-locations: classpath:mapper/*.xml
@@ -38,3 +54,30 @@ logging:
   level:
     com.neutech.his: debug
     org.springframework: info
+
+# AI配置
+ai:
+  openai:
+    api-key: ${OPENAI_API_KEY:your-api-key}
+    model: gpt-4o
+  hugging-face:
+    api-key: ${HUGGING_FACE_API_KEY:your-api-key}
+  
+# 限流配置
+rate-limit:
+  user:
+    limit: 10
+    window: 60
+  ip:
+    limit: 100
+    window: 60
+  interface:
+    limit: 50
+    window: 60
+
+# 缓存配置
+cache:
+  ttl:
+    short: 300
+    medium: 1800
+    long: 3600

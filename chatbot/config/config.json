@@ -1,0 +1,14 @@
+{
+  "api": {
+    "url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "key": "sk-11605b1152ea4d4daa48c4266fcd8be4",
+    "model": "qwen-plus"
+  },
+  "prompt": {
+    "default": "你是一个智能客服助手，请问有什么可以帮助您的？"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "chatbot.log"
+  }
+}

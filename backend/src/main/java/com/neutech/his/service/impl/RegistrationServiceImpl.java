@@ -79,4 +79,9 @@ public class RegistrationServiceImpl implements RegistrationService {
     public List<Registration> getRegistrationsByDate(String date) {
         return registrationMapper.selectByDate(date);
     }
+    
+    @Override
+    public List<Registration> getAllRegistrations() {
+        return registrationMapper.selectAll();
+    }
 }

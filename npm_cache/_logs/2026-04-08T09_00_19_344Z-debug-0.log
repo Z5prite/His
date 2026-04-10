@@ -1,0 +1,18 @@
+0 verbose cli D:\Nodejs\node.exe D:\Nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.0
+2 info using node@v24.8.0
+3 silly config load:file:D:\Nodejs\node_modules\npm\npmrc
+4 silly config load:file:D:\WebStorm 2025.3.1.1\.npmrc
+5 silly config load:file:C:\Users\86159\.npmrc
+6 silly config load:file:D:\WorkSource\His\His\npm_global\etc\npmrc
+7 verbose title npm config get prefix
+8 verbose argv "config" "get" "prefix"
+9 verbose logfile logs-max:10 dir:D:\WorkSource\His\His\npm_cache\_logs\2026-04-08T09_00_19_344Z-
+10 verbose logfile D:\WorkSource\His\His\npm_cache\_logs\2026-04-08T09_00_19_344Z-debug-0.log
+11 silly logfile start cleaning logs, removing 2 files
+12 verbose cwd D:\WebStorm 2025.3.1.1
+13 verbose os Windows_NT 10.0.22631
+14 verbose node v24.8.0
+15 verbose npm  v11.6.0
+16 verbose exit 0
+17 info ok

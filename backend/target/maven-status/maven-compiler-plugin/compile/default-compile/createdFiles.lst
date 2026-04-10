@@ -23,7 +23,6 @@ com\neutech\his\entity\User.class
 com\neutech\his\mapper\InspectionMapper.class
 com\neutech\his\service\impl\PrescriptionServiceImpl.class
 com\neutech\his\mapper\PrescriptionItemMapper.class
-com\neutech\his\service\impl\AuthServiceImpl.class
 com\neutech\his\service\PrescriptionService.class
 com\neutech\his\service\DoctorService.class
 com\neutech\his\entity\Payment.class
@@ -55,7 +54,6 @@ com\neutech\his\mapper\PaymentItemMapper.class
 com\neutech\his\service\MedicineService.class
 com\neutech\his\controller\DoctorController.class
 com\neutech\his\service\MedicalRecordService.class
-com\neutech\his\controller\AuthController.class
 com\neutech\his\controller\InspectionController.class
 com\neutech\his\service\impl\MedicineServiceImpl.class
 com\neutech\his\common\PageResult.class
@@ -65,7 +63,6 @@ com\neutech\his\service\impl\InspectionServiceImpl.class
 com\neutech\his\service\impl\PatientServiceImpl.class
 com\neutech\his\entity\Prescription.class
 com\neutech\his\service\impl\DoctorScheduleServiceImpl.class
-com\neutech\his\service\AuthService.class
 com\neutech\his\controller\PaymentController.class
 com\neutech\his\mapper\MedicineMapper.class
 com\neutech\his\entity\PaymentItem.class

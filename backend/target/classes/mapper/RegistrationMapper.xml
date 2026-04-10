@@ -77,4 +77,13 @@
         ORDER BY r.create_time DESC
     </select>
 
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT r.*, p.name as patient_name, d.name as doctor_name, dept.dept_name as dept_name
+        FROM t_registration r
+        LEFT JOIN t_patient p ON r.patient_id = p.id
+        LEFT JOIN t_doctor d ON r.doctor_id = d.id
+        LEFT JOIN t_department dept ON r.dept_id = dept.id
+        ORDER BY r.create_time DESC
+    </select>
+
 </mapper>

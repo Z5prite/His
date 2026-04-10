@@ -257,3 +257,146 @@ INSERT INTO t_medicine (medicine_no, name, specification, unit, price, stock, ma
 ('M006', '阿托伐他汀钙片', '10mg*7片', '盒', 45.00, 200, '某某制药', '降脂药'),
 ('M007', '硝苯地平控释片', '30mg*7片', '盒', 28.00, 300, '某某制药', '降压药'),
 ('M008', '头孢克肟分散片', '0.1g*6片', '盒', 32.00, 250, '某某制药', '抗生素');
+
+-- 角色表
+CREATE TABLE t_role (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '角色ID',
+    role_name VARCHAR(50) NOT NULL UNIQUE COMMENT '角色名称',
+    role_code VARCHAR(20) NOT NULL UNIQUE COMMENT '角色编码',
+    description TEXT COMMENT '角色描述',
+    status TINYINT DEFAULT 1 COMMENT '状态：1启用 0停用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) COMMENT='角色表';
+
+-- 用户表
+CREATE TABLE t_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '用户ID',
+    username VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名',
+    name VARCHAR(50) NOT NULL COMMENT '真实姓名',
+    password VARCHAR(100) NOT NULL COMMENT '密码',
+    phone VARCHAR(20) COMMENT '联系电话',
+    email VARCHAR(100) COMMENT '邮箱',
+    role_id BIGINT COMMENT '角色ID',
+    status TINYINT DEFAULT 1 COMMENT '状态：1启用 0停用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (role_id) REFERENCES t_role(id)
+) COMMENT='用户表';
+
+-- 权限表
+CREATE TABLE t_permission (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '权限ID',
+    permission_name VARCHAR(50) NOT NULL COMMENT '权限名称',
+    permission_code VARCHAR(50) NOT NULL UNIQUE COMMENT '权限编码',
+    parent_id BIGINT COMMENT '父权限ID',
+    type VARCHAR(20) COMMENT '权限类型：menu/button',
+    path VARCHAR(100) COMMENT '访问路径',
+    icon VARCHAR(50) COMMENT '图标',
+    sort INT DEFAULT 0 COMMENT '排序',
+    status TINYINT DEFAULT 1 COMMENT '状态：1启用 0停用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (parent_id) REFERENCES t_permission(id)
+) COMMENT='权限表';
+
+-- 角色权限关联表
+CREATE TABLE t_role_permission (
+    role_id BIGINT NOT NULL COMMENT '角色ID',
+    permission_id BIGINT NOT NULL COMMENT '权限ID',
+    PRIMARY KEY (role_id, permission_id),
+    FOREIGN KEY (role_id) REFERENCES t_role(id),
+    FOREIGN KEY (permission_id) REFERENCES t_permission(id)
+) COMMENT='角色权限关联表';
+
+-- 系统参数表
+CREATE TABLE t_system_param (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '参数ID',
+    param_key VARCHAR(50) NOT NULL UNIQUE COMMENT '参数键',
+    param_value VARCHAR(255) NOT NULL COMMENT '参数值',
+    description VARCHAR(200) COMMENT '参数描述',
+    status TINYINT DEFAULT 1 COMMENT '状态：1启用 0停用',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    update_time DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) COMMENT='系统参数表';
+
+-- 操作日志表
+CREATE TABLE t_operation_log (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '日志ID',
+    type VARCHAR(20) COMMENT '操作类型',
+    content TEXT COMMENT '操作内容',
+    operator VARCHAR(50) COMMENT '操作人',
+    ip VARCHAR(50) COMMENT '操作IP',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间'
+) COMMENT='操作日志表';
+
+-- 审计记录表
+CREATE TABLE t_audit_log (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '审计ID',
+    module VARCHAR(50) COMMENT '操作模块',
+    operation VARCHAR(50) COMMENT '操作类型',
+    target_id VARCHAR(50) COMMENT '操作目标ID',
+    content TEXT COMMENT '操作内容',
+    operator VARCHAR(50) COMMENT '操作人',
+    ip VARCHAR(50) COMMENT '操作IP',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间'
+) COMMENT='审计记录表';
+
+-- 对话历史表
+CREATE TABLE t_chat_history (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '对话历史ID',
+    memory_id VARCHAR(100) NOT NULL COMMENT '会话内存ID',
+    user_id VARCHAR(50) COMMENT '用户ID',
+    message TEXT NOT NULL COMMENT '消息内容',
+    role VARCHAR(20) NOT NULL COMMENT '角色：user/assistant',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    INDEX idx_memory_id (memory_id),
+    INDEX idx_created_at (created_at)
+) COMMENT='对话历史表';
+
+-- 插入初始数据
+INSERT INTO t_role (role_name, role_code, description) VALUES
+('管理员', 'ADMIN', '系统管理员'),
+('医生', 'DOCTOR', '临床医生'),
+('护士', 'NURSE', '护理人员'),
+('普通用户', 'USER', '普通用户');
+
+INSERT INTO t_user (username, name, password, phone, email, role_id, status) VALUES
+('admin', '管理员', 'admin123', '13800138000', 'admin@example.com', 1, 1),
+('doctor1', '张医生', 'doctor123', '13800138001', 'doctor1@example.com', 2, 1),
+('nurse1', '李护士', 'nurse123', '13800138002', 'nurse1@example.com', 3, 1);
+
+INSERT INTO t_permission (permission_name, permission_code, parent_id, type, path, icon, sort) VALUES
+('系统管理', 'system:manage', NULL, 'menu', '/system', 'Setting', 1),
+('用户管理', 'user:manage', 1, 'menu', '/system/user', 'User', 1),
+('用户列表', 'user:list', 2, 'button', '', '', 1),
+('添加用户', 'user:add', 2, 'button', '', '', 2),
+('编辑用户', 'user:edit', 2, 'button', '', '', 3),
+('删除用户', 'user:delete', 2, 'button', '', '', 4),
+('角色管理', 'role:manage', 1, 'menu', '/system/role', 'UserFilled', 2),
+('角色列表', 'role:list', 7, 'button', '', '', 1),
+('添加角色', 'role:add', 7, 'button', '', '', 2),
+('编辑角色', 'role:edit', 7, 'button', '', '', 3),
+('删除角色', 'role:delete', 7, 'button', '', '', 4),
+('权限管理', 'permission:manage', 1, 'menu', '/system/permission', 'Lock', 3),
+('权限列表', 'permission:list', 12, 'button', '', '', 1),
+('添加权限', 'permission:add', 12, 'button', '', '', 2),
+('编辑权限', 'permission:edit', 12, 'button', '', '', 3),
+('删除权限', 'permission:delete', 12, 'button', '', '', 4),
+('系统参数', 'system:params', 1, 'menu', '/system/params', 'Collection', 4),
+('日志管理', 'system:log', 1, 'menu', '/system/log', 'Document', 5);
+
+INSERT INTO t_role_permission (role_id, permission_id) VALUES
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6),
+(1, 7), (1, 8), (1, 9), (1, 10), (1, 11),
+(1, 12), (1, 13), (1, 14), (1, 15), (1, 16),
+(1, 17), (1, 18),
+(2, 1), (2, 2), (2, 3),
+(3, 1), (3, 2), (3, 3);
+
+INSERT INTO t_system_param (param_key, param_value, description) VALUES
+('systemName', '医院门诊管理系统', '系统名称'),
+('systemVersion', '1.0.0', '系统版本'),
+('pageSize', '10', '默认分页大小'),
+('captchaExpiry', '900', '验证码有效期（秒）'),
+('tokenExpiry', '86400', 'Token有效期（秒）');

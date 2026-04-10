@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能问答客服系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .main-content {
+            display: flex;
+            height: 600px;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .sidebar h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .config-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+            font-size: 12px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #5a6fd8;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .message.assistant {
+            background: white;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+        
+        .message-timestamp {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        
+        .chat-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        
+        .chat-input button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .history-section {
+            margin-top: 20px;
+        }
+        
+        .history-item {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+            font-size: 12px;
+        }
+        
+        .history-item .role {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 3px;
+        }
+        
+        .history-item .content {
+            color: #666;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .status {
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 10px;
+            color: #667eea;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>智能问答客服系统</h1>
+            <p>基于AI的智能客服解决方案</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <!-- API配置 -->
+                <div class="config-section">
+                    <h3>API配置</h3>
+                    <div class="form-group">
+                        <label>API URL:</label>
+                        <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions">
+                    </div>
+                    <div class="form-group">
+                        <label>API密钥:</label>
+                        <input type="password" id="apiKey" placeholder="输入您的API密钥">
+                    </div>
+                    <div class="form-group">
+                        <label>模型:</label>
+                        <input type="text" id="apiModel" placeholder="gpt-3.5-turbo">
+                    </div>
+                    <button class="btn" onclick="saveConfig()">保存配置</button>
+                    <div id="configStatus"></div>
+                </div>
+                
+                <!-- 提示词配置 -->
+                <div class="config-section">
+                    <h3>提示词配置</h3>
+                    <div class="form-group">
+                        <label>选择模板:</label>
+                        <select id="promptTemplate" onchange="selectTemplate()">
+                            <option value="">自定义</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>当前提示词:</label>
+                        <textarea id="currentPrompt" placeholder="输入系统提示词..."></textarea>
+                    </div>
+                    <button class="btn" onclick="savePrompt()">保存提示词</button>
+                </div>
+                
+                <!-- 历史记录 -->
+                <div class="history-section">
+                    <h3>历史记录</h3>
+                    <button class="btn btn-secondary" onclick="loadHistory()" style="margin-bottom: 10px;">刷新历史</button>
+                    <button class="btn btn-secondary" onclick="clearHistory()" style="margin-bottom: 10px;">清空历史</button>
+                    <div id="historyList"></div>
+                </div>
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message assistant">
+                        <div>欢迎使用智能问答客服系统！请先配置API信息，然后开始对话。</div>
+                        <div class="message-timestamp">系统消息</div>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loading">
+                    AI正在思考中...
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="输入您的问题..." onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载时获取配置和提示词模板
+        document.addEventListener('DOMContentLoaded', function() {
+            loadConfig();
+            loadPrompts();
+            loadHistory();
+        });
+        
+        // 加载配置
+        function loadConfig() {
+            fetch('/api/config')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('apiUrl').value = data.api_url || '';
+                    document.getElementById('apiModel').value = data.api_model || '';
+                    document.getElementById('currentPrompt').value = data.current_prompt || '';
+                    
+                    // 显示API密钥配置状态
+                    const configStatus = document.getElementById('configStatus');
+                    if (data.api_key_configured) {
+                        configStatus.innerHTML = '<div class="status success">API密钥已配置</div>';
+                    } else {
+                        configStatus.innerHTML = '<div class="status error">API密钥未配置</div>';
+                    }
+                })
+                .catch(error => console.error('加载配置失败:', error));
+        }
+        
+        // 保存配置
+        function saveConfig() {
+            const config = {
+                api_url: document.getElementById('apiUrl').value,
+                api_key: document.getElementById('apiKey').value,
+                api_model: document.getElementById('apiModel').value,
+                prompt: document.getElementById('currentPrompt').value
+            };
+            
+            fetch('/api/config', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(config)
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('配置已保存！');
+                loadConfig();
+            })
+            .catch(error => {
+                alert('保存配置失败: ' + error);
+            });
+        }
+        
+        // 加载提示词模板
+        function loadPrompts() {
+            fetch('/api/prompts')
+                .then(response => response.json())
+                .then(data => {
+                    const select = document.getElementById('promptTemplate');
+                    select.innerHTML = '<option value="">自定义</option>';
+                    
+                    for (const [name, content] of Object.entries(data.prompts)) {
+                        const option = document.createElement('option');
+                        option.value = name;
+                        option.textContent = name;
+                        select.appendChild(option);
+                    }
+                })
+                .catch(error => console.error('加载提示词失败:', error));
+        }
+        
+        // 选择提示词模板
+        function selectTemplate() {
+            const templateName = document.getElementById('promptTemplate').value;
+            if (!templateName) return;
+            
+            fetch('/api/prompts/use', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ template: templateName })
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadConfig();
+                alert('已切换到模板: ' + templateName);
+            })
+            .catch(error => {
+                alert('切换模板失败: ' + error);
+            });
+        }
+        
+        // 保存提示词
+        function savePrompt() {
+            const prompt = document.getElementById('currentPrompt').value;
+            
+            fetch('/api/config', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ prompt: prompt })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('提示词已保存！');
+            })
+            .catch(error => {
+                alert('保存提示词失败: ' + error);
+            });
+        }
+        
+        // 发送消息
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // 添加用户消息到界面
+            addMessageToChat('user', message);
+            input.value = '';
+            
+            // 显示加载状态
+            document.getElementById('loading').classList.add('show');
+            
+            // 发送请求
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('loading').classList.remove('show');
+                
+                if (data.error) {
+                    addMessageToChat('assistant', '错误: ' + data.error);
+                } else {
+                    addMessageToChat('assistant', data.response);
+                }
+                
+                // 刷新历史记录
+                loadHistory();
+            })
+            .catch(error => {
+                document.getElementById('loading').classList.remove('show');
+                addMessageToChat('assistant', '发送失败: ' + error);
+            });
+        }
+        
+        // 添加消息到聊天界面
+        function addMessageToChat(role, content) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+            
+            const timestamp = new Date().toLocaleString();
+            messageDiv.innerHTML = `
+                <div>${escapeHtml(content)}</div>
+                <div class="message-timestamp">${timestamp}</div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        // 加载历史记录
+        function loadHistory() {
+            fetch('/api/history')
+                .then(response => response.json())
+                .then(data => {
+                    const historyList = document.getElementById('historyList');
+                    historyList.innerHTML = '';
+                    
+                    // 只显示最近10条
+                    const recentHistory = data.history.slice(-10).reverse();
+                    
+                    recentHistory.forEach(item => {
+                        const historyItem = document.createElement('div');
+                        historyItem.className = 'history-item';
+                        historyItem.innerHTML = `
+                            <div class="role">${item.role === 'user' ? '用户' : 'AI'}</div>
+                            <div class="content">${escapeHtml(item.content)}</div>
+                        `;
+                        historyList.appendChild(historyItem);
+                    });
+                })
+                .catch(error => console.error('加载历史记录失败:', error));
+        }
+        
+        // 清空历史记录
+        function clearHistory() {
+            if (!confirm('确定要清空所有历史记录吗？')) return;
+            
+            fetch('/api/history/clear', {
+                method: 'POST'
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('历史记录已清空！');
+                loadHistory();
+            })
+            .catch(error => {
+                alert('清空历史记录失败: ' + error);
+            });
+        }
+        
+        // 处理回车键
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        // 转义HTML特殊字符
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

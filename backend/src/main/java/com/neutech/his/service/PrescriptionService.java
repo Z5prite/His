@@ -21,4 +21,6 @@ public interface PrescriptionService {
     PrescriptionItem addPrescriptionItem(PrescriptionItem item);
     
     List<PrescriptionItem> getPrescriptionItems(Long prescriptionId);
+    
+    List<Prescription> getAllPrescriptions();
 }

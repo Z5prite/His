@@ -1,11 +1,10 @@
 package com.neutech.his.service.impl;
 
 import com.neutech.his.common.Result;
+import com.neutech.his.config.JwtConfig;
 import com.neutech.his.entity.User;
 import com.neutech.his.service.AuthService;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.http.HttpServletRequest;
@@ -15,8 +14,6 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.security.Key;
-import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -25,16 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
 @Service
 public class AuthServiceImpl implements AuthService {
 
-    // 用于存储验证码信息的内存缓存，当Redis不可用时使用
     private static final Map<String, String> captchaCache = new ConcurrentHashMap<>();
     
-    // JWT密钥
-    private static final Key SECRET_KEY = Keys.secretKeyFor(SignatureAlgorithm.HS256);
-    
-    // 验证码有效期（毫秒）
     private static final long CAPTCHA_EXPIRY = 15 * 60 * 1000;
     
-    // JWT token有效期（毫秒）
     private static final long TOKEN_EXPIRY = 24 * 60 * 60 * 1000;
 
     @Override
@@ -143,9 +134,8 @@ public class AuthServiceImpl implements AuthService {
         
         // 验证token并刷新
         try {
-            // 解析token
             io.jsonwebtoken.Claims claims = Jwts.parserBuilder()
-                    .setSigningKey(SECRET_KEY)
+                    .setSigningKey(JwtConfig.getSecretKey())
                     .build()
                     .parseClaimsJws(token)
                     .getBody();
@@ -178,17 +168,16 @@ public class AuthServiceImpl implements AuthService {
         return sb.toString();
     }
 
-    // 生成JWT token
     private String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("username", user.getUsername());
-        claims.put("role", "admin"); // 简化处理，实际应该从数据库查询角色
+        claims.put("role", "admin");
         
         return Jwts.builder()
                 .setSubject(user.getUsername())
                 .setClaims(claims)
                 .setExpiration(new java.util.Date(System.currentTimeMillis() + TOKEN_EXPIRY))
-                .signWith(SECRET_KEY)
+                .signWith(JwtConfig.getSecretKey(), JwtConfig.getSignatureAlgorithm())
                 .compact();
     }
 }

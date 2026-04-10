@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.SystemParamMapper">
+    
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.SystemParam">
+        <id column="id" property="id" />
+        <result column="param_key" property="paramKey" />
+        <result column="param_value" property="paramValue" />
+        <result column="description" property="description" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="update_time" property="updateTime" />
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        id, param_key, param_value, description, status, create_time, update_time
+    </sql>
+    
+    <insert id="insert" parameterType="com.neutech.his.entity.SystemParam">
+        INSERT INTO t_system_param (
+            param_key, param_value, description, status
+        ) VALUES (
+            #{paramKey}, #{paramValue}, #{description}, #{status}
+        )
+    </insert>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_system_param WHERE id = #{id}
+    </delete>
+    
+    <delete id="deleteByKey" parameterType="java.lang.String">
+        DELETE FROM t_system_param WHERE param_key = #{paramKey}
+    </delete>
+    
+    <update id="update" parameterType="com.neutech.his.entity.SystemParam">
+        UPDATE t_system_param SET
+            param_value = #{paramValue},
+            description = #{description},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+    
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_system_param
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByKey" parameterType="java.lang.String" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_system_param
+        WHERE param_key = #{paramKey}
+    </select>
+    
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_system_param
+        ORDER BY id ASC
+    </select>
+    
+    <select id="selectAllKeyValues" resultType="java.util.Map">
+        SELECT
+        param_key as key,
+        param_value as value
+        FROM t_system_param
+        WHERE status = 1
+    </select>
+    
+    <insert id="batchInsertOrUpdate" parameterType="java.util.List">
+        INSERT INTO t_system_param (
+            param_key, param_value, description, status
+        ) VALUES
+        <foreach collection="params" item="param" separator=",">
+            (
+                #{param.paramKey},
+                #{param.paramValue},
+                #{param.description},
+                #{param.status}
+            )
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        param_value = VALUES(param_value),
+        description = VALUES(description),
+        status = VALUES(status)
+    </insert>
+    
+</mapper>

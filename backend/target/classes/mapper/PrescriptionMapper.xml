@@ -45,4 +45,8 @@
         SELECT * FROM t_prescription WHERE record_id = #{recordId}
     </select>
 
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM t_prescription ORDER BY create_time DESC
+    </select>
+
 </mapper>

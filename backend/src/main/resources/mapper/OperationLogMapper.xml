@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neutech.his.mapper.OperationLogMapper">
+    
+    <resultMap id="BaseResultMap" type="com.neutech.his.entity.OperationLog">
+        <id column="id" property="id" />
+        <result column="type" property="type" />
+        <result column="content" property="content" />
+        <result column="operator" property="operator" />
+        <result column="ip" property="ip" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        id, type, content, operator, ip, create_time
+    </sql>
+    
+    <insert id="insert" parameterType="com.neutech.his.entity.OperationLog">
+        INSERT INTO t_operation_log (
+            type, content, operator, ip
+        ) VALUES (
+            #{type}, #{content}, #{operator}, #{ip}
+        )
+    </insert>
+    
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM t_operation_log WHERE id = #{id}
+    </delete>
+    
+    <delete id="batchDelete" parameterType="java.util.List">
+        DELETE FROM t_operation_log WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+    
+    <delete id="deleteAll">
+        DELETE FROM t_operation_log
+    </delete>
+    
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_operation_log
+        WHERE id = #{id}
+    </select>
+    
+    <select id="selectByPage" resultMap="BaseResultMap">
+        SELECT
+        <include refid="Base_Column_List" />
+        FROM t_operation_log
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (content LIKE CONCAT('%', #{keyword}, '%') 
+                OR operator LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="type != null and type != ''">
+                AND type = #{type}
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND create_time >= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND create_time <= #{endDate}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="count" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM t_operation_log
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (content LIKE CONCAT('%', #{keyword}, '%') 
+                OR operator LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="type != null and type != ''">
+                AND type = #{type}
+            </if>
+            <if test="startDate != null and startDate != ''">
+                AND create_time >= #{startDate}
+            </if>
+            <if test="endDate != null and endDate != ''">
+                AND create_time <= #{endDate}
+            </if>
+        </where>
+    </select>
+    
+</mapper>

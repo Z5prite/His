@@ -42,8 +42,11 @@ D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\impl\DoctorS
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\impl\PrescriptionServiceImpl.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\DoctorScheduleController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\DepartmentService.java
+D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\AdminController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\DoctorService.java
+D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\StatisticsController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\mapper\DepartmentMapper.java
+D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\PermissionController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\mapper\PrescriptionItemMapper.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\impl\InspectionServiceImpl.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\RegistrationService.java
@@ -60,11 +63,14 @@ D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\entity\DoctorSchedul
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\PrescriptionController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\entity\PaymentItem.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\mapper\TestMapper.java
+D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\RoleController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\entity\Registration.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\common\PageResult.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\impl\DoctorScheduleServiceImpl.java
+D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\UserController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\RegistrationController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\DoctorScheduleService.java
+D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\controller\SystemController.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\InspectionService.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\service\TestService.java
 D:\WorkSource\His\His\backend\src\main\java\com\neutech\his\entity\Test.java

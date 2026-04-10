@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/prescription")
+@RequestMapping("/api/prescription")
 @CrossOrigin
 public class PrescriptionController {
 
@@ -54,5 +54,10 @@ public class PrescriptionController {
     @GetMapping("/items/{prescriptionId}")
     public Result<List<PrescriptionItem>> getPrescriptionItems(@PathVariable Long prescriptionId) {
         return Result.success(prescriptionService.getPrescriptionItems(prescriptionId));
+    }
+    
+    @GetMapping("/list")
+    public Result<List<Prescription>> getAllPrescriptions() {
+        return Result.success(prescriptionService.getAllPrescriptions());
     }
 }
